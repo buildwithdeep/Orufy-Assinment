@@ -17,9 +17,20 @@ const productRoutes = require("./routes/productRoutes");
 const app = express();
 
 // ================= CORS =================
+const allowedOrigins = [
+    "http://localhost:3000",
+    "https://orufy-frontend.onrender.com"
+];
+
 app.use(
     cors({
-        origin: ["http://localhost:3000"],
+        origin: function(origin, callback) {
+            if (!origin || allowedOrigins.includes(origin)) {
+                callback(null, true);
+            } else {
+                callback(new Error("Not allowed by CORS"));
+            }
+        },
         credentials: true,
         methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
         allowedHeaders: ["Content-Type", "Authorization"],
